@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScentVault â Your Fragrance Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F8F4EE;
+  --cream-dark: #EDE8DF;
+  --ink: #1A1614;
+  --ink-light: #4A4240;
+  --ink-faint: #8C8480;
+  --gold: #C4964A;
+  --gold-light: #E8C98A;
+  --rose: #C4706A;
+  --sage: #7A9E8E;
+  --lavender: #8B7DAE;
+  --amber-bg: #FBF0E0;
+  --card-bg: #FDFAF6;
+  --border: rgba(26,22,20,0.1);
+  --border-strong: rgba(26,22,20,0.2);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 2px;
+  --radius-lg: 6px;
+  --shadow: 0 1px 3px rgba(26,22,20,0.08), 0 4px 12px rgba(26,22,20,0.04);
+  --shadow-lg: 0 4px 24px rgba(26,22,20,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ââ Layout ââ */
+.app { display: flex; min-height: 100vh; }
+
+nav {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.nav-brand {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-brand h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--gold-light);
+  letter-spacing: 0.02em;
+}
+.nav-brand p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 2px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-links { padding: 16px 12px; flex: 1; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-lg);
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  letter-spacing: 0.01em;
+}
+.nav-link:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
+.nav-link.active { color: var(--gold-light); background: rgba(196,150,74,0.12); }
+.nav-link svg { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.7; }
+.nav-link.active svg { opacity: 1; }
+
+.nav-stats {
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.nav-stat { text-align: center; }
+.nav-stat-num { font-family: var(--font-display); font-size: 28px; color: var(--gold-light); font-weight: 300; display: block; }
+.nav-stat-label { font-size: 10px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; }
+
+main { flex: 1; overflow-x: hidden; }
+
+.page { display: none; animation: fadeIn 0.2s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header {
+  padding: 40px 40px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-header h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.page-header p { color: var(--ink-faint); font-size: 13px; margin-top: 6px; }
+
+.page-body { padding: 32px 40px 60px; }
+
+/* ââ Buttons ââ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+  letter-spacing: 0.02em;
+}
+.btn-primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.btn-primary:hover { background: var(--ink-light); }
+.btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+.btn-gold:hover { background: #B8863E; }
+.btn-outline { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+.btn-outline:hover { background: var(--cream-dark); }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-danger { background: transparent; color: var(--rose); border-color: var(--rose); }
+.btn-danger:hover { background: var(--rose); color: #fff; }
+
+/* ââ Form elements ââ */
+input[type=text], input[type=number], select, textarea {
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  color: var(--ink);
+  width: 100%;
+  transition: border-color 0.15s;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+textarea { resize: vertical; min-height: 72px; }
+select { cursor: pointer; }
+label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 5px; }
+
+.form-row { display: grid; gap: 16px; margin-bottom: 16px; }
+.form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ââ Cards ââ */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.card-inner { padding: 20px; }
+
+/* ââ Tags / Pills ââ */
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--cream-dark);
+  color: var(--ink-light);
+  transition: all 0.12s;
+  user-select: none;
+}
+.pill:hover { background: var(--cream); border-color: var(--gold); }
+.pill.sel { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.pill.sel-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.tag-top { background: #E8FuEF; color: #2D6B4F; }
+.tag-heart { background: #FCE8E8; color: #8B3A3A; }
+.tag-base { background: #FEF3E2; color: #7A5020; }
+.tag-family { background: var(--cream-dark); color: var(--ink-light); }
+
+/* ââ Stars ââ */
+.stars { display: flex; gap: 3px; }
+.star { font-size: 14px; cursor: pointer; color: #D4C8B8; transition: color 0.1s; }
+.star.lit { color: var(--gold); }
+.star:hover, .star:hover ~ .star { color: #D4C8B8 !important; }
+.stars:hover .star { color: var(--gold); }
+.stars .star:hover ~ .star { color: #D4C8B8; }
+
+/* ââ Collection grid ââ */
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.frag-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: default;
+}
+.frag-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+
+.frag-card-top {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  position: relative;
+}
+.frag-card-body { padding: 14px 16px 16px; }
+.frag-card-name { font-family: var(--font-display); font-size: 18px; font-weight: 500; line-height: 1.2; margin-bottom: 2px; }
+.frag-card-house { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.frag-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.frag-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.frag-card-actions { display: flex; gap: 6px; }
+
+/* ââ Modal ââ */
+.modal-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(26,22,20,0.5);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header h3 { font-family: var(--font-display); font-size: 22px; font-weight: 400; }
+.modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--ink-faint); padding: 4px; }
+.modal-close:hover { color: var(--ink); }
+.modal-body { padding: 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ââ Rec cards ââ */
+.rec-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.rec-card h4 { font-family: var(--font-display); font-size: 18px; font-weight: 500; margin-bottom: 2px; }
+.rec-card .house { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.rec-card p { font-size: 13px; color: var(--ink-light); margin-bottom: 8px; }
+.match-bar { height: 3px; background: var(--cream-dark); border-radius: 2px; margin: 6px 0 10px; }
+.match-fill { height: 3px; background: var(--gold); border-radius: 2px; transition: width 0.5s; }
+
+/* ââ Algorithm panels ââ */
+.algo-section { margin-bottom: 28px; }
+.algo-section h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+.algo-section p.sub { font-size: 13px; color: var(--ink-faint); margin-bottom: 14px; }
+
+/* ââ Stats page ââ */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.stat-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; text-align: center; }
+.stat-box .num { font-family: var(--font-display); font-size: 36px; font-weight: 300; color: var(--gold); display: block; line-height: 1; }
+.stat-box .lbl { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+.chart-bar-wrap { margin-bottom: 8px; }
+.chart-bar-label { font-size: 12px; color: var(--ink-light); margin-bottom: 3px; display: flex; justify-content: space-between; }
+.chart-bar-bg { height: 20px; background: var(--cream-dark); border-radius: 2px; overflow: hidden; }
+.chart-bar-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.4s; display: flex; align-items: center; padding-left: 8px; font-size: 10px; color: #fff; font-weight: 500; }
+
+/* ââ Scent notes input ââ */
+.notes-input-wrap { position: relative; }
+.notes-tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; padding: 8px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--card-bg); cursor: text; }
+.notes-tag { background: var(--ink); color: var(--cream); padding: 2px 8px 2px 10px; border-radius: 12px; font-size: 12px; display: flex; align-items: center; gap: 5px; }
+.notes-tag-del { cursor: pointer; opacity: 0.6; font-size: 14px; }
+.notes-tag-del:hover { opacity: 1; }
+.notes-inline-input { border: none; outline: none; background: none; font-size: 13px; font-family: var(--font-body); min-width: 80px; color: var(--ink); }
+
+/* ââ Rating display ââ */
+.rating-display { display: flex; gap: 2px; }
+.rating-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cream-dark); }
+.rating-dot.lit { background: var(--gold); }
+
+/* ââ empty state ââ */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-faint);
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty h3 { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--ink-light); margin-bottom: 6px; }
+.empty p { font-size: 13px; margin-bottom: 20px; }
+
+/* ââ Search / filter bar ââ */
+.filter-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
+.filter-bar input { max-width: 220px; }
+.filter-bar select { max-width: 160px; }
+
+/* ââ Toast ââ */
+#toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 10px 18px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  z-index: 200;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.2s;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+/* ââ Occasion badges ââ */
+.occ-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.occ-daily { background: #E8F0FE; color: #1A4DA2; }
+.occ-office { background: #F0F4E8; color: #3A5A20; }
+.occ-evening { background: #F3E8FE; color: #5A2D8C; }
+.occ-special { background: #FEE8F0; color: #8C2D4A; }
+.occ-sport { background: #E8F8F0; color: #1A6B4A; }
+
+.section-divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+.pyramid-mini { display: flex; gap: 4px; align-items: flex-end; }
+.pyramid-bar { border-radius: 2px; font-size: 0; transition: height 0.3s; }
+
+/* scroll styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+@media (max-width: 768px) {
+  nav { width: 60px; }
+  .nav-brand h1, .nav-brand p, .nav-link span, .nav-stats { display: none; }
+  .nav-link { justify-content: center; padding: 12px; }
+  .page-header, .page-body { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <h1>ScentVault</h1>
+    <p>Fragrance Journal</p>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="goto('collection')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      <span>My collection</span>
+    </button>
+    <button class="nav-link" onclick="goto('recommend')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>Recommendations</span>
+    </button>
+    <button class="nav-link" onclick="goto('daily')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <span>Daily pick</span>
+    </button>
+    <button class="nav-link" onclick="goto('occasion')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+      <span>Occasions</span>
+    </button>
+    <button class="nav-link" onclick="goto('blend')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2v7.31l-3.23 3.23A6 6 0 0014 20a6 6 0 006-6c0-2.28-1.28-4.26-3.18-5.31L14 6.5V2M8 2h8"/></svg>
+      <span>Blend lab</span>
+    </button>
+    <button class="nav-link" onclick="goto('stats')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>Insights</span>
+    </button>
+  </div>
+  <div class="nav-stats">
+    <div class="nav-stat">
+      <span class="nav-stat-num" id="nav-count">0</span>
+      <span class="nav-stat-label">Bottles</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- COLLECTION -->
+<div id="page-collection" class="page active">
+  <div class="page-header">
+    <div>
+      <h2>My collection</h2>
+      <p>Track, rate and remember every bottle</p>
+    </div>
+    <button class="btn btn-primary" onclick="openAddModal()">+ Add fragrance</button>
+  </div>
+  <div class="page-body">
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="Search name or house..." oninput="renderCollection()">
+      <select id="filter-family" onchange="renderCollection()">
+        <option value="">All families</option>
+        <option>Floral</option><option>Woody</option><option>Citrus</option>
+        <option>Oriental</option><option>Fresh</option><option>Gourmand</option>
+        <option>Aquatic</option><option>Chypre</option><option>FougÃ¨re</option>
+      </select>
+      <select id="filter-sort" onchange="renderCollection()">
+        <option value="added">Newest first</option>
+        <option value="name">Name AâZ</option>
+        <option value="rating">Highest rated</option>
+      </select>
+    </div>
+    <div class="collection-grid" id="collection-grid"></div>
+    <div class="empty" id="collection-empty" style="display:none">
+      <div class="empty-icon">ð§´</div>
+      <h3>Your vault is empty</h3>
+      <p>Start adding fragrances to build your personal collection</p>
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add your first fragrance</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div id="page-recommend" class="page">
+  <div class="page-header">
+    <div>
+      <h2>Recommendations</h2>
+      <p>Tell us what you like â we'll suggest what to wear or buy next</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+      <div>
+        <div class="algo-section">
+          <h3>What draws you in?</h3>
+          <p class="sub">Select scent families you enjoy</p>
+          <div class="pill-row" id="rec-fam-pills">
+            <span class="pill" onclick="togPill(this,'rec-fam')">Floral</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">Woody</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">Citrus</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">Oriental</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">Fresh</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">Gourmand</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">Aquatic</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">Chypre</span>
+            <span class="pill" onclick="togPill(this,'rec-fam')">FougÃ¨re</span>
+          </div>
+        </div>
+        <div class="algo-section">
+          <h3>Preferred intensity</h3>
+          <p class="sub">How strong do you like it?</p>
+          <div class="pill-row" id="rec-int-pills">
+            <span class="pill" onclick="togPillSingle(this,'rec-int')">Light</span>
+            <span class="pill" onclick="togPillSingle(this,'rec-int')">Moderate</span>
+            <span class="pill" onclick="togPillSingle(this,'rec-int')">Strong</span>
+          </div>
+        </div>
+        <div class="algo-section">
+          <h3>Season & occasion</h3>
+          <div class="pill-row" id="rec-occ-pills">
+            <span class="pill" onclick="togPill(this,'rec-occ')">Spring</span>
+            <span class="pill" onclick="togPill(this,'rec-occ')">Summer</span>
+            <span class="pill" onclick="togPill(this,'rec-occ')">Autumn</span>
+            <span class="pill" onclick="togPill(this,'rec-occ')">Winter</span>
+            <span class="pill" onclick="togPill(this,'rec-occ')">Daytime</span>
+            <span class="pill" onclick="togPill(this,'rec-occ')">Evening</span>
+            <span class="pill" onclick="togPill(this,'rec-occ')">Date night</span>
+            <span class="pill" onclick="togPill(this,'rec-occ')">Office</span>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="runRecommend()">Get recommendations â</button>
+      </div>
+      <div id="rec-results">
+        <div class="empty" style="padding:40px 0">
+          <div class="empty-icon">â¨</div>
+          <p>Your recommendations will appear here</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY PICK -->
+<div id="page-daily" class="page">
+  <div class="page-header">
+    <div>
+      <h2>Daily pick</h2>
+      <p>What to wear today â based on your collection</p>
+    </div>
+    <button class="btn btn-outline" onclick="runDailyPick()">Refresh pick</button>
+  </div>
+  <div class="page-body" id="daily-body">
+    <div class="empty">
+      <div class="empty-icon">âï¸</div>
+      <h3>No collection yet</h3>
+      <p>Add fragrances to your vault first</p>
+      <button class="btn btn-primary" onclick="goto('collection');openAddModal()">+ Add fragrance</button>
+    </div>
+  </div>
+</div>
+
+<!-- OCCASIONS -->
+<div id="page-occasion" class="page">
+  <div class="page-header">
+    <div>
+      <h2>Occasion matcher</h2>
+      <p>Find the right fragrance for the moment</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="algo-section">
+      <h3>What's the occasion?</h3>
+      <p class="sub">Pick what fits your plans</p>
+      <div class="pill-row" id="occ-type-pills" style="margin-bottom:20px">
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Daily wear</span>
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Office / work</span>
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Date night</span>
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Wedding / gala</span>
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Outdoors</span>
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Gym / sport</span>
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Evening out</span>
+        <span class="pill" onclick="togPillSingle(this,'occ-type');runOccasion()">Staying home</span>
+      </div>
+    </div>
+    <div id="occ-results">
+      <div class="empty" style="padding:20px 0">
+        <div class="empty-icon">ð­</div>
+        <p>Select an occasion above</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLEND LAB -->
+<div id="page-blend" class="page">
+  <div class="page-header">
+    <div>
+      <h2>Blend lab</h2>
+      <p>Compose and analyze custom fragrance profiles</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+      <div>
+        <div class="algo-section">
+          <h3>Top notes <span style="font-size:12px;color:var(--ink-faint);font-family:var(--font-body);font-weight:400">(opening)</span></h3>
+          <p class="sub">0â30 min impression</p>
+          <div id="blend-top-notes"></div>
+        </div>
+        <div class="algo-section">
+          <h3>Heart notes <span style="font-size:12px;color:var(--ink-faint);font-family:var(--font-body);font-weight:400">(character)</span></h3>
+          <p class="sub">30 minâ4 h evolution</p>
+          <div id="blend-heart-notes"></div>
+        </div>
+        <div class="algo-section">
+          <h3>Base notes <span style="font-size:12px;color:var(--ink-faint);font-family:var(--font-body);font-weight:400">(lasting impression)</span></h3>
+          <p class="sub">4â8+ h dry-down</p>
+          <div id="blend-base-notes"></div>
+        </div>
+        <button class="btn btn-gold" onclick="analyzeBlend()">Analyze blend â</button>
+      </div>
+      <div>
+        <div class="card card-inner" style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.07em;color:var(--ink-faint);margin-bottom:14px">Fragrance pyramid</div>
+          <div id="blend-pyramid" style="margin-bottom:16px"></div>
+          <div id="blend-active-notes" style="min-height:24px"></div>
+        </div>
+        <div id="blend-analysis"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div id="page-stats" class="page">
+  <div class="page-header">
+    <div>
+      <h2>Collection insights</h2>
+      <p>A portrait of your taste</p>
+    </div>
+  </div>
+  <div class="page-body" id="stats-body">
+    <div class="empty">
+      <div class="empty-icon">ð</div>
+      <h3>No data yet</h3>
+      <p>Add fragrances to see your collection insights</p>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-backdrop" id="frag-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Add fragrance</h3>
+      <button class="modal-close" onclick="closeModal()">Ã</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row cols-2">
+        <div><label>Fragrance name *</label><input type="text" id="f-name" placeholder="e.g. Shalimar"></div>
+        <div><label>House / Brand *</label><input type="text" id="f-house" placeholder="e.g. Guerlain"></div>
+      </div>
+      <div class="form-row cols-3">
+        <div>
+          <label>Scent family</label>
+          <select id="f-family">
+            <option value="">â</option>
+            <option>Floral</option><option>Woody</option><option>Citrus</option>
+            <option>Oriental</option><option>Fresh</option><option>Gourmand</option>
+            <option>Aquatic</option><option>Chypre</option><option>FougÃ¨re</option>
+          </select>
+        </div>
+        <div>
+          <label>Intensity</label>
+          <select id="f-intensity">
+            <option value="">â</option>
+            <option>Light</option><option>Moderate</option><option>Strong</option>
+          </select>
+        </div>
+        <div>
+          <label>Season</label>
+          <select id="f-season">
+            <option value="">All seasons</option>
+            <option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div>
+          <label>Occasion</label>
+          <select id="f-occasion">
+            <option value="">â</option>
+            <option>Daily wear</option><option>Office / work</option><option>Date night</option>
+            <option>Evening out</option><option>Wedding / gala</option><option>Outdoors</option>
+            <option>Gym / sport</option><option>Staying home</option>
+          </select>
+        </div>
+        <div>
+          <label>Bottle size (ml)</label>
+          <input type="number" id="f-size" placeholder="50" min="1">
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Top notes</label>
+          <input type="text" id="f-top" placeholder="bergamot, lemon, pink pepper  (comma separated)">
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div>
+          <label>Heart notes</label>
+          <input type="text" id="f-heart" placeholder="rose, jasmine, iris">
+        </div>
+        <div>
+          <label>Base notes</label>
+          <input type="text" id="f-base" placeholder="sandalwood, musk, vanilla">
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div>
+          <label>Year acquired</label>
+          <input type="number" id="f-year" placeholder="2024" min="1900" max="2099">
+        </div>
+        <div>
+          <label>Your rating</label>
+          <div class="stars" id="modal-stars" style="margin-top:8px">
+            <span class="star" onclick="setRating(1)">â</span>
+            <span class="star" onclick="setRating(2)">â</span>
+            <span class="star" onclick="setRating(3)">â</span>
+            <span class="star" onclick="setRating(4)">â</span>
+            <span class="star" onclick="setRating(5)">â</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Notes & thoughts</label>
+          <textarea id="f-notes" placeholder="How does it make you feel? When do you reach for it?"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFrag()">Save fragrance</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ââ Data ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+let collection = JSON.parse(localStorage.getItem('sv_collection') || '[]');
+let editId = null;
+let currentRating = 0;
+
+const EMOJIS = { Floral:'ð¸', Woody:'ð²', Citrus:'ð', Oriental:'â¨', Fresh:'ð§', Gourmand:'ð«', Aquatic:'ð', Chypre:'ð¿', FougÃ¨re:'ð¾', '':'ð§´' };
+const FAMILY_COLORS = {
+  Floral:'#FCE8F0', Woody:'#EEF0E8', Citrus:'#FEF8E0', Oriental:'#F3E8FE',
+  Fresh:'#E8F4FE', Gourmand:'#FEF0E8', Aquatic:'#E8F8FE', Chypre:'#E8F0EC', FougÃ¨re:'#F0EFE8'
+};
+
+function save() {
+  localStorage.setItem('sv_collection', JSON.stringify(collection));
+  document.getElementById('nav-count').textContent = collection.length;
+}
+
+// ââ Navigation ââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+function goto(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const idx = ['collection','recommend','daily','occasion','blend','stats'].indexOf(page);
+  document.querySelectorAll('.nav-link')[idx]?.classList.add('active');
+  if (page === 'collection') renderCollection();
+  if (page === 'daily') runDailyPick();
+  if (page === 'stats') renderStats();
+  if (page === 'blend') initBlend();
+}
+
+// ââ Toast ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ââ Modal ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+function openAddModal(id) {
+  editId = id || null;
+  currentRating = 0;
+  const fields = ['name','house','family','intensity','season','occasion','size','top','heart','base','year','notes'];
+  fields.forEach(f => {
+    const el = document.getElementById('f-' + f);
+    if (el) el.value = '';
+  });
+  if (id) {
+    const fr = collection.find(f => f.id === id);
+    if (fr) {
+      document.getElementById('f-name').value = fr.name || '';
+      document.getElementById('f-house').value = fr.house || '';
+      document.getElementById('f-family').value = fr.family || '';
+      document.getElementById('f-intensity').value = fr.intensity || '';
+      document.getElementById('f-season').value = fr.season || '';
+      document.getElementById('f-occasion').value = fr.occasion || '';
+      document.getElementById('f-size').value = fr.size || '';
+      document.getElementById('f-top').value = (fr.top || []).join(', ');
+      document.getElementById('f-heart').value = (fr.heart || []).join(', ');
+      document.getElementById('f-base').value = (fr.base || []).join(', ');
+      document.getElementById('f-year').value = fr.year || '';
+      document.getElementById('f-notes').value = fr.notes || '';
+      currentRating = fr.rating || 0;
+    }
+    document.getElementById('modal-title').textContent = 'Edit fragrance';
+  } else {
+    document.getElementById('modal-title').textContent = 'Add fragrance';
+  }
+  updateStars();
+  document.getElementById('frag-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('frag-modal').classList.remove('open');
+}
+
+function setRating(n) { currentRating = n; updateStars(); }
+function updateStars() {
+  document.querySelectorAll('#modal-stars .star').forEach((s,i) => {
+    s.classList.toggle('lit', i < currentRating);
+  });
+}
+
+function parseTags(str) {
+  return str.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+}
+
+function saveFrag() {
+  const name = document.getElementById('f-name').value.trim();
+  const house = document.getElementById('f-house').value.trim();
+  if (!name || !house) { toast('Please enter a name and house'); return; }
+  const fr = {
+    id: editId || Date.now().toString(),
+    name, house,
+    family: document.getElementById('f-family').value,
+    intensity: document.getElementById('f-intensity').value,
+    season: document.getElementById('f-season').value,
+    occasion: document.getElementById('f-occasion').value,
+    size: document.getElementById('f-size').value,
+    top: parseTags(document.getElementById('f-top').value),
+    heart: parseTags(document.getElementById('f-heart').value),
+    base: parseTags(document.getElementById('f-base').value),
+    year: document.getElementById('f-year').value,
+    notes: document.getElementById('f-notes').value,
+    rating: currentRating,
+    added: editId ? (collection.find(f=>f.id===editId)?.added || Date.now()) : Date.now()
+  };
+  if (editId) {
+    const idx = collection.findIndex(f => f.id === editId);
+    if (idx >= 0) collection[idx] = fr;
+  } else {
+    collection.unshift(fr);
+  }
+  save();
+  closeModal();
+  renderCollection();
+  toast(editId ? 'Fragrance updated' : 'Added to your vault');
+}
+
+function deleteFrag(id) {
+  if (!confirm('Remove this fragrance from your vault?')) return;
+  collection = collection.filter(f => f.id !== id);
+  save();
+  renderCollection();
+  toast('Fragrance removed');
+}
+
+// ââ Collection render ââââââââââââââââââââââââââââââââââââââââââââââââ
+function renderCollection() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const fam = document.getElementById('filter-family').value;
+  const sort = document.getElementById('filter-sort').value;
+
+  let items = collection.filter(f => {
+    const matchQ = !q || f.name.toLowerCase().includes(q) || f.house.toLowerCase().includes(q);
+    const matchFam = !fam || f.family === fam;
+    return matchQ && matchFam;
+  });
+
+  if (sort === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
+  else if (sort === 'rating') items.sort((a,b) => (b.rating||0) - (a.rating||0));
+
+  const grid = document.getElementById('collection-grid');
+  const empty = document.getElementById('collection-empty');
+
+  if (!items.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = items.map(f => {
+    const emoji = EMOJIS[f.family] || 'ð§´';
+    const bg = FAMILY_COLORS[f.family] || '#F8F4EE';
+    const stars = [1,2,3,4,5].map(i => `<span class="star ${i <= (f.rating||0) ? 'lit' : ''}" style="cursor:default">â</span>`).join('');
+    const noteTags = [
+      ...(f.top||[]).slice(0,2).map(n=>`<span class="tag tag-top">${n}</span>`),
+      ...(f.heart||[]).slice(0,2).map(n=>`<span class="tag tag-heart">${n}</span>`),
+      ...(f.base||[]).slice(0,2).map(n=>`<span class="tag tag-base">${n}</span>`),
+    ].join('');
+    const occBadge = f.occasion ? `<span class="occ-badge occ-daily">${f.occasion}</span>` : '';
+    return `<div class="frag-card">
+      <div class="frag-card-top" style="background:${bg}">${emoji}</div>
+      <div class="frag-card-body">
+        <div class="frag-card-name">${f.name}</div>
+        <div class="frag-card-house">${f.house}${f.size ? ' Â· ' + f.size + ' ml' : ''}</div>
+        <div class="frag-card-tags">${noteTags}${occBadge}</div>
+        ${f.notes ? `<div style="font-size:12px;color:var(--ink-faint);margin-bottom:8px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${f.notes}</div>` : ''}
+        <div class="frag-card-footer">
+          <div class="stars" style="font-size:13px">${stars}</div>
+          <div class="frag-card-actions">
+            <button class="btn btn-outline btn-sm" onclick="openAddModal('${f.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteFrag('${f.id}')">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('nav-count').textContent = collection.length;
+}
+
+// ââ Pill helpers ââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+function togPill(el, grp) {
+  el.classList.toggle('sel');
+}
+function togPillSingle(el, grp) {
+  document.querySelectorAll(`#${grp}-pills .pill`).forEach(p => p.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function getSelected(grpId) {
+  return [...document.querySelectorAll(`#${grpId}-pills .pill.sel`)].map(p => p.textContent);
+}
+
+// ââ Recommend ââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+const REC_DB = [
+  {name:'Chanel No. 5',house:'Chanel',family:'Floral',intensity:'Strong',season:['Spring','Summer'],occasion:['Date night','Evening out','Wedding / gala'],top:['bergamot','lemon'],heart:['rose','jasmine','ylang-ylang'],base:['sandalwood','vanilla','musk'],desc:'The iconic aldehydic floral â powdery, elegant, endlessly classic.'},
+  {name:'Dior Sauvage',house:'Dior',family:'Fresh',intensity:'Strong',season:['Summer','Autumn'],occasion:['Daily wear','Office / work','Date night'],top:['bergamot','pink pepper'],heart:['geranium','lavender'],base:['cedarwood','ambroxan'],desc:'Bold, fresh-spicy fougÃ¨re with a mineral, smoky dry-down.'},
+  {name:'Tom Ford Oud Wood',house:'Tom Ford',family:'Oriental',intensity:'Strong',season:['Autumn','Winter'],occasion:['Evening out','Date night'],top:['pink pepper','spice'],heart:['rose','cardamom'],base:['sandalwood','vetiver','cedarwood'],desc:'Smoky oud anchored in warm spice and polished wood.'},
+  {name:'Acqua di Gio',house:'Giorgio Armani',family:'Aquatic',intensity:'Light',season:['Spring','Summer'],occasion:['Daily wear','Office / work','Outdoors'],top:['bergamot','lemon'],heart:['jasmine','geranium'],base:['cedarwood','musk'],desc:'Breezy Mediterranean aquatic â fresh citrus, sea air, clean skin.'},
+  {name:'Guerlain Shalimar',house:'Guerlain',family:'Oriental',intensity:'Strong',season:['Autumn','Winter'],occasion:['Date night','Wedding / gala','Evening out'],top:['bergamot','lemon'],heart:['jasmine','rose','iris'],base:['vanilla','sandalwood','musk'],desc:'Classic oriental: warm vanilla, powdery iris, silky incense.'},
+  {name:'CK One',house:'Calvin Klein',family:'Fresh',intensity:'Light',season:['Spring','Summer'],occasion:['Daily wear','Gym / sport','Office / work'],top:['bergamot','lemon','grapefruit'],heart:['jasmine','rose'],base:['musk','sandalwood'],desc:'Unisex citrus-fresh â clean, understated, effortlessly cool.'},
+  {name:'YSL Black Opium',house:'Yves Saint Laurent',family:'Gourmand',intensity:'Strong',season:['Autumn','Winter'],occasion:['Evening out','Date night'],top:['pink pepper'],heart:['jasmine','coffee'],base:['vanilla','sandalwood','cedarwood'],desc:'Coffee, vanilla, dark floral â addictive and nocturnal.'},
+  {name:'Jo Malone Wood Sage & Sea Salt',house:'Jo Malone',family:'Aquatic',intensity:'Moderate',season:['Spring','Summer'],occasion:['Outdoors','Daily wear'],top:['grapefruit'],heart:['sea salt','sage'],base:['musk','ambrette'],desc:'Mineral, salty, earthy â a cliff walk above the ocean.'},
+  {name:'HermÃ¨s Terre d\'HermÃ¨s',house:'HermÃ¨s',family:'Woody',intensity:'Moderate',season:['Autumn'],occasion:['Office / work','Daily wear'],top:['grapefruit','lemon'],heart:['geranium','pepper'],base:['vetiver','cedarwood','sandalwood'],desc:'Flint, mineral, woody â grounded and quietly powerful.'},
+  {name:'Coco Mademoiselle',house:'Chanel',family:'Chypre',intensity:'Moderate',season:['Spring','Autumn'],occasion:['Office / work','Date night','Daily wear'],top:['bergamot','orange'],heart:['rose','jasmine','mimosa'],base:['patchouli','vetiver','musk'],desc:'Elegant chypre-floral with a patchouli-forward drydown.'},
+  {name:'Bleu de Chanel',house:'Chanel',family:'Woody',intensity:'Moderate',season:['Autumn','Spring'],occasion:['Office / work','Date night'],top:['grapefruit','lemon'],heart:['ginger','nutmeg','jasmine'],base:['sandalwood','cedar','vetiver'],desc:'Aromatic-woody with citrus flair â polished and versatile.'},
+  {name:'Viktor & Rolf Flowerbomb',house:'Viktor & Rolf',family:'Floral',intensity:'Strong',season:['Winter','Autumn'],occasion:['Evening out','Wedding / gala','Date night'],top:['bergamot','tea'],heart:['rose','jasmine','orchid'],base:['patchouli','musk'],desc:'An explosion of white flowers over a plush patchouli base.'},
+  {name:'Chanel Chance Eau Tendre',house:'Chanel',family:'Floral',intensity:'Light',season:['Spring','Summer'],occasion:['Daily wear','Office / work'],top:['grapefruit','quince'],heart:['jasmine','hyacinth'],base:['musk','cedar'],desc:'Delicate and airy â a shower-fresh floral for warm days.'},
+  {name:'Maison Margiela Replica Jazz Club',house:'Maison Margiela',family:'FougÃ¨re',intensity:'Moderate',season:['Autumn','Winter'],occasion:['Evening out','Staying home'],top:['neroli','pink pepper'],heart:['vetiver','clary sage'],base:['rum','vanilla','musk'],desc:'Warm tobacco, rum, and woody musk â a candlelit jazz bar.'},
+  {name:'Baccarat Rouge 540',house:'Maison Francis Kurkdjian',family:'Oriental',intensity:'Strong',season:['Autumn','Winter'],occasion:['Date night','Evening out','Wedding / gala'],top:['saffron'],heart:['jasmine','cedarwood'],base:['ambergris','fir'],desc:'Blazing saffron-amber sweetness â unmistakable and intoxicating.'},
+];
+
+function scoreRec(fr, fams, inten, occs) {
+  let s = 0;
+  if (fams.includes(fr.family)) s += 4;
+  if (inten && fr.intensity === inten) s += 2;
+  else if (inten === 'Moderate') s += 1;
+  occs.forEach(o => { if (fr.occasion?.includes(o)) s += 1.5; });
+  return s;
+}
+
+function runRecommend() {
+  const fams = getSelected('rec-fam');
+  const inten = getSelected('rec-int')[0] || '';
+  const occs = getSelected('rec-occ');
+  if (!fams.length && !inten && !occs.length) { toast('Select at least one preference'); return; }
+
+  const scored = REC_DB.map(f => ({...f, score: scoreRec(f, fams, inten, occs)}))
+    .sort((a,b) => b.score - a.score).slice(0, 5);
+
+  const inColl = new Set(collection.map(f => f.name));
+  document.getElementById('rec-results').innerHTML = scored.map(f => {
+    const pct = Math.min(Math.round(f.score / 10 * 100), 98);
+    const owned = inColl.has(f.name);
+    return `<div class="rec-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <h4>${f.name}</h4>
+          <div class="house">${f.house}</div>
+        </div>
+        ${owned ? '<span class="tag tag-top" style="margin-top:2px">In vault</span>' : ''}
+      </div>
+      <p>${f.desc}</p>
+      <div style="font-size:11px;color:var(--ink-faint);margin-bottom:4px">${Math.round(pct)}% match</div>
+      <div class="match-bar"><div class="match-fill" style="width:${pct}%"></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
+        ${f.top.slice(0,2).map(n=>`<span class="tag tag-top">${n}</span>`).join('')}
+        ${f.heart.slice(0,2).map(n=>`<span class="tag tag-heart">${n}</span>`).join('')}
+        ${f.base.slice(0,2).map(n=>`<span class="tag tag-base">${n}</span>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ââ Daily pick âââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+function runDailyPick() {
+  const body = document.getElementById('daily-body');
+  if (!collection.length) {
+    body.innerHTML = `<div class="empty"><div class="empty-icon">âï¸</div><h3>No collection yet</h3><p>Add fragrances to your vault first</p><button class="btn btn-primary" onclick="goto('collection')">Go to collection</button></div>`;
+    return;
+  }
+
+  const now = new Date();
+  const month = now.getMonth();
+  const season = month < 3 || month === 11 ? 'Winter' : month < 6 ? 'Spring' : month < 9 ? 'Summer' : 'Autumn';
+  const hour = now.getHours();
+  const timeOfDay = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+  const isWeekend = [0,6].includes(now.getDay());
+
+  const scored = collection.map(f => {
+    let s = 0;
+    if (f.season === season || !f.season) s += 2;
+    if (f.occasion === 'Daily wear') s += 2;
+    if (isWeekend && ['Outdoors','Staying home','Daily wear'].includes(f.occasion)) s += 1;
+    if (!isWeekend && f.occasion === 'Office / work') s += 1;
+    if (timeOfDay === 'evening' && ['Evening out','Date night'].includes(f.occasion)) s += 1;
+    if (timeOfDay === 'morning' && f.intensity === 'Light') s += 1;
+    s += (f.rating || 3) * 0.5;
+    s += Math.random() * 1.2;
+    return {...f, score: s};
+  }).sort((a,b) => b.score - a.score);
+
+  const pick = scored[0];
+  const alts = scored.slice(1, 4);
+  const emoji = EMOJIS[pick.family] || 'ð§´';
+  const bg = FAMILY_COLORS[pick.family] || '#F8F4EE';
+
+  body.innerHTML = `
+    <div style="max-width:520px">
+      <div style="font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px">
+        ${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} Â· ${season} Â· ${timeOfDay}
+      </div>
+      <div class="card" style="margin-bottom:24px">
+        <div style="height:100px;background:${bg};border-radius:5px 5px 0 0;display:flex;align-items:center;justify-content:center;font-size:48px">${emoji}</div>
+        <div class="card-inner">
+          <div style="font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Today's pick</div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:400;margin-bottom:2px">${pick.name}</div>
+          <div style="font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px">${pick.house}</div>
+          ${pick.notes ? `<p style="font-size:13px;color:var(--ink-light);margin-bottom:12px;line-height:1.6">${pick.notes}</p>` : ''}
+          <div style="display:flex;flex-wrap:wrap;gap:4px">
+            ${(pick.top||[]).map(n=>`<span class="tag tag-top">${n}</span>`).join('')}
+            ${(pick.heart||[]).map(n=>`<span class="tag tag-heart">${n}</span>`).join('')}
+            ${(pick.base||[]).map(n=>`<span class="tag tag-base">${n}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);margin-bottom:12px">Also consider</div>
+      ${alts.map(f => `<div class="card card-inner" style="margin-bottom:8px;display:flex;align-items:center;gap:14px">
+        <div style="width:40px;height:40px;background:${FAMILY_COLORS[f.family]||'#F8F4EE'};border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${EMOJIS[f.family]||'ð§´'}</div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:16px;font-weight:500">${f.name}</div>
+          <div style="font-size:11px;color:var(--ink-faint)">${f.house}</div>
+        </div>
+      </div>`).join('')}
+      <button class="btn btn-outline" style="margin-top:12px" onclick="runDailyPick()">Refresh pick âº</button>
+    </div>`;
+}
+
+// ââ Occasion âââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+const OCC_PROFILE = {
+  'Daily wear':    {intensity:['Light','Moderate'], families:['Fresh','Citrus','Aquatic','Floral'], tip:'Light to moderate â comfortable for all-day wear'},
+  'Office / work': {intensity:['Light','Moderate'], families:['Fresh','Woody','Chypre','FougÃ¨re'], tip:'Respect colleagues â keep it subtle and professional'},
+  'Date night':    {intensity:['Moderate','Strong'], families:['Floral','Oriental','Chypre','Gourmand'], tip:'Confident projection â something they'll remember'},
+  'Wedding / gala':{intensity:['Strong'], families:['Floral','Oriental','Chypre'], tip:'Special occasion warrants a grand signature'},
+  'Outdoors':      {intensity:['Light','Moderate'], families:['Fresh','Aquatic','Citrus','FougÃ¨re'], tip:'Natural notes thrive in open air'},
+  'Gym / sport':   {intensity:['Light'], families:['Fresh','Citrus','Aquatic'], tip:'Very light only â fresh and clean'},
+  'Evening out':   {intensity:['Moderate','Strong'], families:['Oriental','Woody','Gourmand','Chypre'], tip:'Bold and sillage-rich â own the room'},
+  'Staying home':  {intensity:['Light','Moderate','Strong'], families:['Gourmand','Floral','Oriental','Fresh'], tip:'Wear what makes you feel best with no rules'},
+};
+
+function runOccasion() {
+  const occ = getSelected('occ-type')[0];
+  if (!occ) return;
+  const out = document.getElementById('occ-results');
+  const profile = OCC_PROFILE[occ];
+
+  if (!collection.length) {
+    out.innerHTML = `<div class="card card-inner" style="margin-bottom:20px"><p style="font-size:13px;color:var(--ink-faint)">Add fragrances to your vault to get personalized occasion picks.</p></div>` + dbRecs(occ, profile);
+    return;
+  }
+
+  const matches = collection.filter(f =>
+    (!f.intensity || profile.intensity.includes(f.intensity)) &&
+    (!f.family || profile.families.includes(f.family))
+  );
+  const ownedHtml = matches.length
+    ? matches.map(f => fragMiniCard(f)).join('')
+    : `<p style="font-size:13px;color:var(--ink-faint);margin-bottom:20px">None of your fragrances match this occasion profile exactly â consider the suggestions below.</p>`;
+
+  out.innerHTML = `
+    <div class="card card-inner" style="margin-bottom:20px">
+      <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);margin-bottom:4px">Tip</div>
+      <p style="font-size:13px;color:var(--ink-light)">${profile.tip}</p>
+    </div>
+    ${matches.length ? `<div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);margin-bottom:12px">From your vault</div>
+    <div class="collection-grid">${ownedHtml}</div><div class="section-divider"></div>` : ownedHtml}
+    <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);margin-bottom:12px">Suggested additions</div>
+    ${dbRecs(occ, profile)}`;
+}
+
+function fragMiniCard(f) {
+  const emoji = EMOJIS[f.family] || 'ð§´';
+  const bg = FAMILY_COLORS[f.family] || '#F8F4EE';
+  return `<div class="frag-card">
+    <div class="frag-card-top" style="background:${bg}">${emoji}</div>
+    <div class="frag-card-body">
+      <div class="frag-card-name">${f.name}</div>
+      <div class="frag-card-house">${f.house}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
+        ${(f.top||[]).slice(0,2).map(n=>`<span class="tag tag-top">${n}</span>`).join('')}
+        ${(f.base||[]).slice(0,1).map(n=>`<span class="tag tag-base">${n}</span>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function dbRecs(occ, profile) {
+  const matches = REC_DB.filter(f => profile.families.includes(f.family) && f.occasion?.includes(occ));
+  const inColl = new Set(collection.map(f => f.name));
+  const items = matches.filter(f => !inColl.has(f.name)).slice(0, 3);
+  return items.map(f => `<div class="rec-card">
+    <h4>${f.name}</h4>
+    <div class="house">${f.house}</div>
+    <p>${f.desc}</p>
+    <div style="display:flex;gap:4px;flex-wrap:wrap">
+      ${f.top.slice(0,2).map(n=>`<span class="tag tag-top">${n}</span>`).join('')}
+      ${f.heart.slice(0,2).map(n=>`<span class="tag tag-heart">${n}</span>`).join('')}
+      ${f.base.slice(0,2).map(n=>`<span class="tag tag-base">${n}</span>`).join('')}
+    </div>
+  </div>`).join('');
+}
+
+// ââ Blend lab ââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+const BLEND_NOTES = {
+  top: ['bergamot','lemon','grapefruit','pink pepper','basil','neroli','mandarin','cardamom'],
+  heart: ['rose','jasmine','iris','geranium','ylang-ylang','lavender','peony','violet'],
+  base: ['sandalwood','vetiver','vanilla','musk','cedarwood','patchouli','ambergris','oud']
+};
+
+const blendVals = { top:{}, heart:{}, base:{} };
+
+function initBlend() {
+  ['top','heart','base'].forEach(layer => {
+    const el = document.getElementById(`blend-${layer}-notes`);
+    el.innerHTML = BLEND_NOTES[layer].map(n => `
+      <div style="display:flex;align-items:center;gap:10px;margin:6px 0">
+        <span style="font-size:13px;min-width:90px;color:var(--ink-light)">${n}</span>
+        <input type="range" min="0" max="10" step="1" value="0" oninput="blendVals.${layer}['${n}']=+this.value;this.nextElementSibling.textContent=this.value;updatePyramid()" style="flex:1">
+        <span style="font-size:13px;font-weight:500;min-width:16px;text-align:right">0</span>
+      </div>`).join('');
+    BLEND_NOTES[layer].forEach(n => blendVals[layer][n] = 0);
+  });
+  updatePyramid();
+}
+
+function updatePyramid() {
+  const sumOf = obj => Object.values(obj).reduce((a,b)=>a+b,0);
+  const tS = sumOf(blendVals.top), hS = sumOf(blendVals.heart), bS = sumOf(blendVals.base);
+  const total = tS + hS + bS || 1;
+  const tP = Math.round(tS/total*100), hP = Math.round(hS/total*100), bP = Math.round(bS/total*100);
+
+  const active = (layer) => Object.entries(blendVals[layer]).filter(([,v])=>v>0).map(([k])=>k);
+  const tA = active('top'), hA = active('heart'), bA = active('base');
+
+  document.getElementById('blend-pyramid').innerHTML = [
+    ['Top', tP, '#E8F5EF', '#2D6B4F', tA],
+    ['Heart', hP, '#FCE8E8', '#8B3A3A', hA],
+    ['Base', bP, '#FEF3E2', '#7A5020', bA],
+  ].map(([label, pct, bg, color, notes]) => `
+    <div style="display:flex;align-items:center;gap:10px;margin:5px 0">
+      <span style="font-size:11px;color:var(--ink-faint);min-width:36px;text-align:right">${label}</span>
+      <div style="flex:1;background:var(--cream-dark);border-radius:2px;height:22px;overflow:hidden">
+        <div style="background:${bg};width:${Math.max(pct,3)}%;height:100%;display:flex;align-items:center;padding:0 8px;transition:width 0.3s">
+          <span style="font-size:11px;font-weight:500;color:${color};white-space:nowrap">${pct}%</span>
+        </div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('blend-active-notes').innerHTML = [
+    ...tA.map(n=>`<span class="tag tag-top">${n}</span>`),
+    ...hA.map(n=>`<span class="tag tag-heart">${n}</span>`),
+    ...bA.map(n=>`<span class="tag tag-base">${n}</span>`),
+  ].join(' ');
+}
+
+function analyzeBlend() {
+  const sumOf = obj => Object.values(obj).reduce((a,b)=>a+b,0);
+  const tA = Object.entries(blendVals.top).filter(([,v])=>v>0).map(([k])=>k);
+  const hA = Object.entries(blendVals.heart).filter(([,v])=>v>0).map(([k])=>k);
+  const bA = Object.entries(blendVals.base).filter(([,v])=>v>0).map(([k])=>k);
+  if (!tA.length && !hA.length && !bA.length) { toast('Adjust sliders to build your blend'); return; }
+
+  const tS = sumOf(blendVals.top), hS = sumOf(blendVals.heart), bS = sumOf(blendVals.base);
+  const total = tS + hS + bS || 1;
+  const tP = Math.round(tS/total*100), hP = Math.round(hS/total*100), bP = Math.round(bS/total*100);
+
+  let profile = '', tip = '';
+  if (hP > 55) { profile = 'Floral / heart-forward'; tip = 'Rich floral character â consider cedarwood or vetiver in the base for better longevity.'; }
+  else if (bP > 55) { profile = 'Base-heavy / oriental'; tip = 'Deep and sensual â adding a citrus top note will sharpen the opening.'; }
+  else if (tP > 45) { profile = 'Top-forward / citrus'; tip = 'Bright and immediate â anchoring with a stronger base will extend the wear.'; }
+  else { profile = 'Balanced pyramid'; tip = 'Well-composed â the fragrance should evolve beautifully from first spray to dry-down.'; }
+
+  const hasFloral = hA.some(n=>['rose','jasmine','ylang-ylang','peony'].includes(n));
+  const hasWoody = bA.some(n=>['sandalwood','vetiver','cedarwood','oud'].includes(n));
+  const hasCitrus = tA.some(n=>['bergamot','lemon','grapefruit','mandarin'].includes(n));
+  let family = 'Aromatic';
+  if (hasFloral && hasWoody) family = 'Floral-Woody (Chypre)';
+  else if (hasFloral && !hasWoody) family = 'Floral bouquet';
+  else if (hasCitrus && hasWoody) family = 'Citrus-Woody';
+  else if (hasCitrus) family = 'Citrus Fresh';
+  else if (hasWoody) family = 'Woody';
+
+  document.getElementById('blend-analysis').innerHTML = `
+    <div class="rec-card">
+      <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:6px">Analysis</div>
+      <h4>${profile}</h4>
+      <p style="margin-top:4px">${tip}</p>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--ink-faint);margin-bottom:4px">Closest fragrance family</div>
+        <span class="tag tag-family" style="font-size:12px">${family}</span>
+      </div>
+    </div>`;
+}
+
+// ââ Stats âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+function renderStats() {
+  const body = document.getElementById('stats-body');
+  if (!collection.length) {
+    body.innerHTML = `<div class="empty"><div class="empty-icon">ð</div><h3>No data yet</h3><p>Add fragrances to see your insights</p></div>`;
+    return;
+  }
+
+  const totalBottles = collection.length;
+  const avgRating = collection.filter(f=>f.rating).length
+    ? (collection.reduce((a,f)=>a+(f.rating||0),0) / collection.filter(f=>f.rating).length).toFixed(1) : 'â';
+
+  const famCount = {};
+  const occCount = {};
+  const seasonCount = {};
+  collection.forEach(f => {
+    if (f.family) famCount[f.family] = (famCount[f.family]||0)+1;
+    if (f.occasion) occCount[f.occasion] = (occCount[f.occasion]||0)+1;
+    if (f.season) seasonCount[f.season] = (seasonCount[f.season]||0)+1;
+  });
+
+  const topFam = Object.entries(famCount).sort((a,b)=>b[1]-a[1]);
+  const topOcc = Object.entries(occCount).sort((a,b)=>b[1]-a[1]);
+
+  const barChart = (entries) => entries.map(([k,v]) => `
+    <div class="chart-bar-wrap">
+      <div class="chart-bar-label"><span>${k}</span><span>${v}</span></div>
+      <div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${Math.round(v/totalBottles*100)}%">${Math.round(v/totalBottles*100)}%</div></div>
+    </div>`).join('');
+
+  const topRated = [...collection].sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
+
+  body.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-box"><span class="num">${totalBottles}</span><div class="lbl">Bottles</div></div>
+      <div class="stat-box"><span class="num">${Object.keys(famCount).length}</span><div class="lbl">Families</div></div>
+      <div class="stat-box"><span class="num">${avgRating}</span><div class="lbl">Avg rating</div></div>
+      <div class="stat-box"><span class="num">${topFam[0]?.[0]||'â'}</span><div class="lbl">Top family</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px">
+      <div class="card card-inner">
+        <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);margin-bottom:14px">By family</div>
+        ${barChart(topFam)}
+      </div>
+      <div class="card card-inner">
+        <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);margin-bottom:14px">By occasion</div>
+        ${topOcc.length ? barChart(topOcc) : '<p style="font-size:13px;color:var(--ink-faint)">Tag your fragrances with occasions to see this chart</p>'}
+      </div>
+    </div>
+    <div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-faint);margin-bottom:12px">Top rated</div>
+    <div class="collection-grid">
+      ${topRated.map(f => fragMiniCard(f)).join('')}
+    </div>`;
+}
+
+// ââ Init ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+renderCollection();
+document.getElementById('nav-count').textContent = collection.length;
+</script>
+</body>
+</html>
